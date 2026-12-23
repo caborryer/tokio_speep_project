@@ -153,9 +153,15 @@
   transform: translateX(-50%);
   width: calc(var(--u) * 1700);
   height: calc(var(--u) * 430);
+  /* La caja del mapa es grande y transparente: no debe tapar botones/enlaces que quedan debajo (p. ej. "Quiero ser parte"). */
+  pointer-events: none;
 }
 .map > * {
   position: absolute;
+  pointer-events: none;
+}
+.map > .mHead {
+  pointer-events: auto; /* la cara de Manu sí se arrastra */
 }
 .mRoute { left: calc(var(--u) * 290); top: calc(var(--u) * 87); width: calc(var(--u) * 1305); height: calc(var(--u) * 195); }
 .mSanta { left: calc(var(--u) * 10); top: calc(var(--u) * 135); width: calc(var(--u) * 268); height: calc(var(--u) * 118); }

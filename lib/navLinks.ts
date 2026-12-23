@@ -1,3 +1,5 @@
+import { whatsappLink } from "./contact";
+
 /**
  * Menú principal del sitio (etiquetas amarillas). ÚNICO lugar donde se define:
  * lo usa el componente <SiteNav /> en la home y en todas las vistas.
@@ -18,5 +20,8 @@ export const NAV_LINKS: NavLink[] = [
   { href: "/juego", label: "Juego" },
 ];
 
-/** Botón amarillo grande de arriba a la derecha. */
-export const CTA_LINK: NavLink = { href: "/dona", label: "Compra ahora" };
+/** Botón amarillo grande de arriba a la derecha: abre WhatsApp (externo, pestaña nueva). */
+export const CTA_LINK: NavLink = {
+  href: whatsappLink("Hola, quiero comprar y hacer parte de El Reto 500 Kilómetros. ¿Me das más información?"),
+  label: "Compra ahora",
+};

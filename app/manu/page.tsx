@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import Icon from "@/components/scene/Icon";
 import { Lines } from "@/components/scene/Lorem";
 import Scene from "@/components/scene/Scene";
 import v from "@/components/scene/Views.module.css";
+import { INSTAGRAM_URL } from "@/lib/contact";
 
 const MANU_COPY = [
   "CORREDOR, EDUCADOR, INSPIRACIÓN.",
@@ -64,10 +64,10 @@ export default function ManuPage() {
             unoptimized
             className={v.polaroidTape}
           />
-          <Link href="/road-to-500" className={v.storyBtn}>
+          <a href={INSTAGRAM_URL} className={v.storyBtn} target="_blank" rel="noopener noreferrer">
             <Icon name="flecha" className={v.arrow} />
             <span className={`${v.yTag}`}>Conoce mi historia</span>
-          </Link>
+          </a>
         </div>
       </div>
     </Scene>

@@ -24,21 +24,25 @@ test.describe("menú y páginas nuevas", () => {
     }
   });
 
-  test("/tienda muestra las 4 categorías y no hace scroll", async ({ page }) => {
+  test("/tienda muestra solo Camisetas y Ropa Dissent, y no hace scroll", async ({ page }) => {
     await page.goto("/tienda");
     await expect(page.getByRole("heading", { name: "Tienda" })).toBeVisible();
-    for (const n of ["Camisetas", "Posters", "Stickers", "Ropa Dissent"]) {
+    for (const n of ["Camisetas", "Ropa Dissent"]) {
       await expect(page.getByText(n, { exact: true }).first()).toBeVisible();
     }
+    for (const n of ["Posters", "Stickers"]) {
+      await expect(page.getByText(n, { exact: true })).toHaveCount(0);
+    }
+    const dissent = page.getByRole("link", { name: /Ropa Dissent/ });
+    await expect(dissent).toHaveAttribute("href", "https://dissentrunning.com/");
+    await expect(dissent).toHaveAttribute("target", "_blank");
     expect(await noVerticalScroll(page)).toBe(true);
   });
 
-  test("clic en Camisetas lleva a /tienda/camisetas en la misma pestaña; Posters sigue en 'Próximamente'", async ({ page, context }) => {
+  test("clic en Camisetas lleva a /tienda/camisetas en la misma pestaña", async ({ page, context }) => {
     await page.goto("/tienda");
     const card = page.getByRole("link", { name: /Camisetas/ });
     await expect(card).not.toHaveAttribute("target", "_blank");
-    await expect(page.getByText("Posters", { exact: true }).first()).toBeVisible();
-    await expect(page.locator("[aria-disabled=true]").filter({ hasText: "Posters" }).getByText("Próximamente")).toBeVisible();
     await card.click();
     await expect(page).toHaveURL(/\/tienda\/camisetas$/);
     expect(context.pages()).toHaveLength(1);
@@ -107,12 +111,38 @@ test.describe("menú y páginas nuevas", () => {
     }
   });
 
-  test("/aliados muestra las marcas y la tarjeta 'Tu marca aquí' lleva a /marcas", async ({ page }) => {
+  test("/aliados muestra solo a Dissent y su tarjeta lleva a dissentrunning.com", async ({ page }) => {
     await page.goto("/aliados");
     await expect(page.getByRole("heading", { name: "Aliados" })).toBeVisible();
-    await expect(page.getByText(/Marca aliada 1/i)).toBeVisible();
-    await page.getByRole("link", { name: /Quiero ser parte/i }).click();
-    await expect(page).toHaveURL(/\/marcas$/);
+    await expect(page.getByRole("listitem")).toHaveCount(1);
+    const card = page.getByRole("link", { name: /Dissent/ });
+    await expect(card).toHaveAttribute("href", "https://dissentrunning.com/");
+    await expect(card).toHaveAttribute("target", "_blank");
+    await expect(card.getByRole("img", { name: /Logo de Dissent/ })).toBeVisible();
+    expect(await noVerticalScroll(page)).toBe(true);
+  });
+
+  test("/manu: 'Conoce mi historia' lleva al Instagram de Manu", async ({ page }) => {
+    await page.goto("/manu");
+    const link = page.getByRole("link", { name: /Conoce mi historia/i });
+    await expect(link).toHaveAttribute("href", "https://www.instagram.com/42ktokio");
+    await expect(link).toHaveAttribute("target", "_blank");
+  });
+
+  test("/marcas: 'Quiero ser parte' abre WhatsApp del reto", async ({ page }) => {
+    await page.goto("/marcas");
+    const link = page.getByRole("link", { name: /Quiero ser parte/i });
+    await expect(link).toHaveAttribute("href", /^https:\/\/wa\.me\/573046259401\?text=/);
+    await expect(link).toHaveAttribute("target", "_blank");
+  });
+
+  test("/road-to-500 muestra los 4 eventos con fecha, duración y lugar", async ({ page }) => {
+    await page.goto("/road-to-500");
+    for (const t of ["22 de diciembre", "28 y 29 de diciembre", "29 y 30 de enero", "26 al 28 de febrero", "Noi Coworking, Medellín"]) {
+      await expect(page.getByText(t).first()).toBeVisible();
+    }
+    await expect(page.getByRole("heading", { name: "Entrenamiento" })).toHaveCount(2);
+    await expect(page.getByRole("heading", { name: "Evento" })).toHaveCount(2);
   });
 
   test("/juego: juego + ranking + volver", async ({ page }) => {
@@ -274,17 +304,36 @@ test.describe("cabeza de Manu arrastrable", () => {
 test.describe("pop-up de las monedas en /dona", () => {
   test("cada moneda abre un pop-up con lo que incluye y se cierra", async ({ page }) => {
     await page.goto("/dona");
+    await expect(page.getByRole("heading", { name: /Compra ahora/ })).toBeVisible();
     const coins = page.getByRole("button", { name: /Ver qué incluye el pago de/ });
     await expect(coins).toHaveCount(5);
     await coins.first().click();
-    const dialog = page.getByRole("dialog", { name: /Qué incluye \$ 10/ });
+    const dialog = page.getByRole("dialog", { name: /Qué incluye \$ 50K/ });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole("listitem").first()).toBeVisible();
+    await expect(dialog.getByRole("link", { name: /WhatsApp/ })).toHaveAttribute("href", /^https:\/\/wa\.me\/573046259401\?text=/);
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await coins.nth(3).click();
-    await expect(page.getByRole("dialog", { name: /Qué incluye \$ 400/ })).toBeVisible();
+    await expect(page.getByRole("dialog", { name: /Qué incluye \$ 1M/ })).toBeVisible();
     await page.getByRole("button", { name: "Cerrar" }).click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("cada precio lleva a WhatsApp con el mensaje de esa compra", async ({ page }) => {
+    await page.goto("/dona");
+    const expected: [RegExp, string][] = [
+      [/0\.1 km por \$ 50K/, "0.1 kilómetros por valor de $50.000 COP"],
+      [/0\.5 km por \$ 100K/, "0.5 kilómetros por valor de $100.000 COP"],
+      [/1 km por \$ 250K/, "1 kilómetro por valor de $250.000 COP"],
+      [/5 km por \$ 1M/, "5 kilómetros por valor de $1.000.000 COP"],
+      [/10 km por \$ 2M/, "10 kilómetros por valor de $2.000.000 COP"],
+    ];
+    for (const [name, text] of expected) {
+      const href = (await page.getByRole("link", { name }).getAttribute("href"))!;
+      const url = new URL(href);
+      expect(url.origin + url.pathname).toBe("https://wa.me/573046259401");
+      expect(url.searchParams.get("text")).toBe(`Quiero hacer parte de esta historia comprando ${text}, dame más información`);
+    }
   });
 });

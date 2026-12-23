@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Scene from "@/components/scene/Scene";
 import v from "@/components/scene/Views.module.css";
-import ClothingRailHero from "@/components/ui/product-rail-gallery";
+import RailWithSkeleton from "@/components/ui/RailWithSkeleton";
 import { TSHIRTS } from "@/lib/tshirts";
 import { STORE_URL } from "@/lib/store";
 
@@ -24,7 +24,7 @@ export default function CamisetasPage() {
         </Link>
 
         <div className={v.railBox}>
-          <ClothingRailHero
+          <RailWithSkeleton
             items={TSHIRTS}
             hanger="none"
             labels={LABELS}
@@ -32,7 +32,7 @@ export default function CamisetasPage() {
             action={
               STORE_URL ? (
                 <a className={`${v.yTag} ${v.railCta}`} href={STORE_URL} target="_blank" rel="noopener noreferrer">
-                  Ir a la tienda ↗
+                  Pedir por WhatsApp ↗
                 </a>
               ) : null
             }

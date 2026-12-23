@@ -56,7 +56,11 @@ export default function InfoPopup({ trigger, triggerClassName, triggerLabel, tit
           {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
           <div className={styles.body}>{children}</div>
           {cta && (
-            <a className={styles.cta} href={cta.href}>
+            <a
+              className={styles.cta}
+              href={cta.href}
+              {...(/^https?:/.test(cta.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
               {cta.label}
             </a>
           )}

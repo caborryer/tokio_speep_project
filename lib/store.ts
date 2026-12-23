@@ -1,3 +1,5 @@
+import { DISSENT_URL, whatsappLink } from "./contact";
+
 /**
  * Tienda (página /tienda).
  *
@@ -6,7 +8,8 @@
  * 2) Si cada categoría tiene su propia dirección, ponla en `href`; si no, todas llevan a STORE_URL.
  * 3) Para mostrar una foto del producto, sube la imagen a /public/tienda/ y pon `image: "/tienda/camisetas.webp"`.
  */
-export const STORE_URL: string = "";
+/** Los pedidos se gestionan por WhatsApp (decisión del cliente). */
+export const STORE_URL: string = whatsappLink("Hola, quiero hacer un pedido en la tienda de El Reto 500 Kilómetros. ¿Me das más información?");
 
 export type StoreCategory = {
   id: string;
@@ -22,9 +25,7 @@ export type StoreCategory = {
 
 export const STORE_CATEGORIES: StoreCategory[] = [
   { id: "camisetas", name: "Camisetas", blurb: "Para correr esta historia", page: "/tienda/camisetas" },
-  { id: "posters", name: "Posters", blurb: "Para tu pared" },
-  { id: "stickers", name: "Stickers", blurb: "Para donde quieras" },
-  { id: "dissent", name: "Ropa Dissent", blurb: "Colección Dissent" },
+  { id: "dissent", name: "Ropa Dissent", blurb: "Colección Dissent", href: DISSENT_URL },
 ];
 
 export const categoryHref = (c: StoreCategory): string => c.href || STORE_URL;

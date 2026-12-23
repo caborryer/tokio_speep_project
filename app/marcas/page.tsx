@@ -4,6 +4,7 @@ import Icon from "@/components/scene/Icon";
 import { Lines } from "@/components/scene/Lorem";
 import Scene from "@/components/scene/Scene";
 import v from "@/components/scene/Views.module.css";
+import { whatsappLink } from "@/lib/contact";
 import type { IconName } from "@/lib/sceneIcons";
 
 const MARCAS_COPY = [
@@ -16,8 +17,8 @@ export const metadata: Metadata = {
   description: "Súmate como marca a El Reto 500 Kilómetros: visibilidad, contenido real, experiencias, comunidad y propósito.",
 };
 
-/** Destino del botón "Quiero ser parte" (formulario, correo, WhatsApp...). Ponlo cuando lo tengas. */
-const JOIN_HREF = "#";
+/** El botón "Quiero ser parte" abre WhatsApp con un mensaje ya escrito. */
+const JOIN_HREF = whatsappLink("Hola, quiero que mi marca haga parte de El Reto 500 Kilómetros. ¿Me das más información?");
 
 type Benefit = { icon: IconName; label: string; l: number; t: number; w: number };
 
@@ -101,7 +102,7 @@ export default function MarcasPage() {
           ))}
         </div>
 
-        <a href={JOIN_HREF} className={`${v.yTag} ${v.joinBtn}`}>Quiero ser parte</a>
+        <a href={JOIN_HREF} className={`${v.yTag} ${v.joinBtn}`} target="_blank" rel="noopener noreferrer">Quiero ser parte</a>
       </div>
     </Scene>
   );

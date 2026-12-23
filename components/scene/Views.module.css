@@ -529,8 +529,11 @@
 .msText p {
   margin: 0;
   font-weight: 500;
-  font-size: calc(var(--u) * 14);
-  line-height: 1.15;
+  font-size: calc(var(--u) * 18);
+  line-height: 1.2;
+}
+.msDate {
+  font-weight: 700;
 }
 .msBig h3 {
   font-size: calc(var(--u) * 41);
@@ -1143,5 +1146,32 @@ a.shopCta:focus-visible {
   .railCta {
     font-size: clamp(14px, 4.2vw, 19px);
     padding: 9px 12px;
+  }
+}
+
+/* Aliados: una sola marca, centrada en su propia tarjeta y toda ella clicable */
+.allyHit {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 10);
+  color: inherit;
+  text-decoration: none;
+}
+.allyHit:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 4px;
+}
+.allyCard:has(.allyHit) {
+  transition: transform 0.15s ease;
+}
+.allyCard:has(.allyHit):hover {
+  transform: translateY(calc(var(--u) * -6));
+}
+.allySolo {
+  grid-template-columns: calc(var(--ux) * 460);
+}
+@container (max-width: 899px) and (max-aspect-ratio: 1/1) {
+  .allySolo {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

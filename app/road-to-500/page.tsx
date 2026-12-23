@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Icon from "@/components/scene/Icon";
-import { Lines, LOREM_SHORT } from "@/components/scene/Lorem";
+import { Lines } from "@/components/scene/Lorem";
 import Scene from "@/components/scene/Scene";
 import v from "@/components/scene/Views.module.css";
 import type { IconName } from "@/lib/sceneIcons";
@@ -19,8 +19,8 @@ type Point = { l: number; t: number; w: number };
 type Milestone = {
   n: number;
   title: string;
-  text: string;
-  big?: boolean;
+  /** Una línea por dato: fecha, duración, horario y lugar. */
+  lines: string[];
   num: Point;
   star: Point;
   icon: { name: IconName; pos: Point };
@@ -29,34 +29,28 @@ type Milestone = {
 
 const STEPS: Milestone[] = [
   {
-    n: 1, title: "El sueño", text: "Lanzamiento de la campaña.",
+    n: 1, title: "Entrenamiento", lines: ["22 de diciembre", "6 horas", "12:00 am – 6:00 am"],
     num: { l: 110, t: 676, w: 68 }, star: { l: 161, t: 722, w: 84 },
     icon: { name: "flags", pos: { l: 259, t: 667, w: 168 } },
     copy: { l: 259, t: 760, w: 330 },
   },
   {
-    n: 2, title: "El camino", text: "Carreras, entrenamientos y activaciones con la comunidad.",
+    n: 2, title: "Entrenamiento", lines: ["28 y 29 de diciembre", "12 horas", "6:00 pm – 6:00 am", "Rionegro"],
     num: { l: 631, t: 577, w: 70 }, star: { l: 686, t: 622, w: 86 },
     icon: { name: "senal", pos: { l: 710, t: 526, w: 100 } },
     copy: { l: 823, t: 528, w: 320 },
   },
   {
-    n: 3, title: "La comunidad", text: "Retos y apadrinamiento de kilómetros.",
+    n: 3, title: "Evento", lines: ["29 y 30 de enero", "24 horas", "6:00 pm – 6:00 pm", "Rionegro"],
     num: { l: 1010, t: 741, w: 88 }, star: { l: 1071, t: 668, w: 88 },
     icon: { name: "mundo", pos: { l: 1176, t: 662, w: 86 } },
     copy: { l: 1118, t: 770, w: 330 },
   },
   {
-    n: 4, title: "Preparación final", text: "Cuenta regresiva y llegada a USA.",
+    n: 4, title: "Evento", lines: ["26 al 28 de febrero", "48 horas", "6:00 pm – 6:00 pm", "Noi Coworking, Medellín"],
     num: { l: 1370, t: 624, w: 88 }, star: { l: 1354, t: 538, w: 92 },
     icon: { name: "botella", pos: { l: 1459, t: 514, w: 86 } },
     copy: { l: 1474, t: 622, w: 330 },
-  },
-  {
-    n: 5, title: "The Speed Proyect", text: LOREM_SHORT, big: true,
-    num: { l: 1656, t: 360, w: 98 }, star: { l: 1669, t: 460, w: 88 },
-    icon: { name: "maquina", pos: { l: 1752, t: 440, w: 94 } },
-    copy: { l: 1493, t: 202, w: 330 },
   },
 ];
 
@@ -100,9 +94,16 @@ export default function RoadTo500Page() {
               <span className={v.msIcon} style={sty(s.icon.pos)}>
                 <Icon name={s.icon.name} className={v.img} />
               </span>
-              <div className={`${v.msText} ${s.big ? v.msBig : ""}`} style={sty(s.copy)}>
+              <div className={v.msText} style={sty(s.copy)}>
                 <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                <p>
+                  {s.lines.map((l, i) => (
+                    <span key={l} className={i === 0 ? v.msDate : undefined}>
+                      {l}
+                      <br />
+                    </span>
+                  ))}
+                </p>
               </div>
             </div>
           ))}

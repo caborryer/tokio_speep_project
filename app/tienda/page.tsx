@@ -8,11 +8,11 @@ import { STORE_CATEGORIES, STORE_URL, categoryTarget } from "@/lib/store";
 
 export const metadata: Metadata = {
   title: "Tienda | El Reto 500 Kilómetros",
-  description: "Camisetas, posters, stickers y ropa de Dissent de El Reto 500 Kilómetros.",
+  description: "Camisetas y ropa Dissent de El Reto 500 Kilómetros.",
 };
 
 const COPY = [
-  "Camisetas, posters, stickers y ropa de Dissent.",
+  "Camisetas y ropa Dissent.",
   "Lleva puesta esta historia.",
 ];
 
@@ -65,7 +65,7 @@ export default function TiendaPage() {
 
         {STORE_URL ? (
           <a className={`${v.yTag} ${v.shopCta}`} href={STORE_URL} target="_blank" rel="noopener noreferrer">
-            Ir a la tienda ↗
+            Pedir por WhatsApp ↗
           </a>
         ) : (
           <span className={`${v.yTag} ${v.shopCta} ${v.shopCtaOff}`}>La tienda abre pronto</span>

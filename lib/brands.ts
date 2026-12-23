@@ -14,8 +14,10 @@
  *     ],
  *   },
  *
- * Las entradas de ejemplo de abajo (sin logo ni enlaces) se reemplazan por las marcas reales.
+ * Si pones `href`, toda la tarjeta de la marca es un enlace a su página.
  */
+import { DISSENT_URL } from "./contact";
+
 export type LinkType = "web" | "instagram" | "tiktok" | "youtube" | "facebook" | "linkedin" | "x";
 
 export const LINK_LABEL: Record<LinkType, string> = {
@@ -30,17 +32,11 @@ export const LINK_LABEL: Record<LinkType, string> = {
 
 export type Brand = {
   name: string;
+  /** Si lo pones, toda la tarjeta de la marca lleva a esta dirección (se abre en una pestaña nueva). */
+  href?: string;
   /** Ruta del logo en /public. Sin logo se muestra la inicial de la marca. */
   logo?: string;
   links?: { type: LinkType; href: string }[];
 };
 
-export const BRANDS: Brand[] = [
-  { name: "Marca aliada 1" },
-  { name: "Marca aliada 2" },
-  { name: "Marca aliada 3" },
-  { name: "Marca aliada 4" },
-  { name: "Marca aliada 5" },
-  { name: "Marca aliada 6" },
-  { name: "Marca aliada 7" },
-];
+export const BRANDS: Brand[] = [{ name: "Dissent", logo: "/aliados/dissent.png", href: DISSENT_URL }];

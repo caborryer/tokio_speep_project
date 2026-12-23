@@ -4,14 +4,15 @@ import Icon from "@/components/scene/Icon";
 import { Lines } from "@/components/scene/Lorem";
 import Scene from "@/components/scene/Scene";
 import v from "@/components/scene/Views.module.css";
+import { whatsappLink } from "@/lib/contact";
 
 const DONA_COPY = [
   "Tu aporte se convierte en kilómetros reales para llevar a Manu a la meta.",
 ];
 
 export const metadata: Metadata = {
-  title: "Dona un km | El Reto 500 Kilómetros",
-  description: "Cada dólar mueve un kilómetro. Dona y ayuda a Manuel a llegar a Las Vegas.",
+  title: "Compra ahora / Dona un KM | El Reto 500 Kilómetros",
+  description: "Compra kilómetros de la ruta y ayuda a Manuel a llegar a Las Vegas.",
 };
 
 /** Avance actual del reto (km completados de 500). */
@@ -19,16 +20,22 @@ const DONE_KM = 250;
 const GOAL_KM = 500;
 
 /**
- * Qué incluye cada pago (texto de ejemplo: reemplázalo por el real).
- * Se muestra en el pop-up al hacer clic en la moneda.
+ * Opciones de compra: kilómetros y su valor en pesos colombianos (COP).
+ * `includes` es el texto de ejemplo que se ve en el pop-up de la moneda: reemplázalo por el real.
  */
 const TIERS = [
-  { usd: "$ 10", km: "0.1 Km", includes: ["0.1 km de la ruta de Manu", "Tu nombre en el muro de donantes"] },
-  { usd: "$ 40", km: "0.5 Km", includes: ["0.5 km de la ruta de Manu", "Tu nombre en el muro de donantes", "Sticker oficial del reto"] },
-  { usd: "$ 80", km: "1 Km", includes: ["1 km de la ruta de Manu", "Tu nombre en el muro de donantes", "Sticker oficial del reto", "Mención en las redes de Manu"] },
-  { usd: "$ 400", km: "5 Km", includes: ["5 km de la ruta de Manu", "Tu nombre en el muro de donantes", "Camiseta oficial del reto", "Póster firmado por Manu"] },
-  { usd: "$ 800", km: "10 Km", includes: ["10 km de la ruta de Manu", "Tu nombre en el muro de donantes", "Camiseta y póster firmados", "Tu marca o nombre en el vehículo de apoyo"] },
+  { km: "0.1", cop: 50_000, label: "$ 50K", includes: ["0.1 km de la ruta de Manu", "Tu nombre en el muro de compradores"] },
+  { km: "0.5", cop: 100_000, label: "$ 100K", includes: ["0.5 km de la ruta de Manu", "Tu nombre en el muro de compradores", "Sticker oficial del reto"] },
+  { km: "1", cop: 250_000, label: "$ 250K", includes: ["1 km de la ruta de Manu", "Tu nombre en el muro de compradores", "Sticker oficial del reto"] },
+  { km: "5", cop: 1_000_000, label: "$ 1M", includes: ["5 km de la ruta de Manu", "Tu nombre en el muro de compradores", "Camiseta oficial del reto", "Póster firmado por Manu"] },
+  { km: "10", cop: 2_000_000, label: "$ 2M", includes: ["10 km de la ruta de Manu", "Tu nombre en el muro de compradores", "Camiseta y póster firmados", "Tu marca o nombre en el vehículo de apoyo"] },
 ];
+
+/** WhatsApp con el mensaje de la opción elegida. */
+const buyLink = (t: (typeof TIERS)[number]) =>
+  whatsappLink(
+    `Quiero hacer parte de esta historia comprando ${t.km} ${t.km === "1" ? "kilómetro" : "kilómetros"} por valor de $${t.cop.toLocaleString("es-CO")} COP, dame más información`,
+  );
 const ROW_Y = [226, 305, 388, 469, 557];
 
 export default function DonaPage() {
@@ -45,8 +52,8 @@ export default function DonaPage() {
     >
       <div className={v.content}>
         <h1 className={`${v.gothic} ${v.dTitle}`}>
-          <span className={v.dT1}>Cada Dolar</span>
-          <span className={v.dT2}>mueve un Kilometro</span>
+          <span className={v.dT1}>Compra ahora</span>
+          <span className={v.dT2}>Dona un KM</span>
         </h1>
 
         <p className={`${v.copy} ${v.dCopy}`}>
@@ -73,12 +80,13 @@ export default function DonaPage() {
 
         <ul className={v.coins}>
           {TIERS.map((t, i) => (
-            <li key={t.usd} className={v.coin} style={{ "--y": ROW_Y[i] - 188 } as React.CSSProperties}>
+            <li key={t.km} className={v.coin} style={{ "--y": ROW_Y[i] - 188 } as React.CSSProperties}>
               <InfoPopup
                 trigger={<Icon name="moneda" className={v.coinImg} />}
-                triggerLabel={`Ver qué incluye el pago de ${t.usd}`}
-                title={`Qué incluye ${t.usd}`}
-                subtitle={`Equivale a ${t.km} de la ruta`}
+                triggerLabel={`Ver qué incluye el pago de ${t.label}`}
+                title={`Qué incluye ${t.label}`}
+                subtitle={`Equivale a ${t.km} km de la ruta`}
+                cta={{ href: buyLink(t), label: "Comprar por WhatsApp" }}
               >
                 <ul>
                   {t.includes.map((x) => (
@@ -86,8 +94,16 @@ export default function DonaPage() {
                   ))}
                 </ul>
               </InfoPopup>
-              <span className={`${v.yTag} ${v.price}`}>{t.usd}</span>
-              <span className={v.coinKm}>{t.km}</span>
+              <a
+                className={`${v.yTag} ${v.price}`}
+                href={buyLink(t)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Comprar ${t.km} km por ${t.label} por WhatsApp`}
+              >
+                {t.label}
+              </a>
+              <span className={v.coinKm}>{t.km} Km</span>
             </li>
           ))}
         </ul>

@@ -16,9 +16,9 @@ export default function SiteNav() {
           </Link>
         ))}
       </nav>
-      <Link href={CTA_LINK.href} className={`${styles.tag} ${styles.cta}`}>
+      <a href={CTA_LINK.href} className={`${styles.tag} ${styles.cta}`} target="_blank" rel="noopener noreferrer">
         {CTA_LINK.label}
-      </Link>
+      </a>
     </>
   );
 }
