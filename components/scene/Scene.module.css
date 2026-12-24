@@ -247,11 +247,14 @@
 /* ---------- Móvil / tablet: composición apilada ---------- */
 @container (max-width: 899px) and (max-aspect-ratio: 1/1) {
   .fit {
-    align-items: stretch;
-    width: calc(100% / var(--s));
-    height: calc(100% / var(--s));
-    transform: scale(var(--s));
-    transform-origin: 0 0;
+    display: block; /* móvil: el contenido tiene su altura natural y la vista se desplaza con el dedo */
+    width: 100%;
+    height: 100%;
+    transform: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
   }
   .stage {
     width: 100%;

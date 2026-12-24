@@ -167,6 +167,28 @@ test.describe("menú y páginas nuevas", () => {
     }
   });
 
+  test("móvil: cada vista se puede desplazar con el dedo hasta el final (no queda fija)", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 600 });
+    for (const path of ["/", "/reto", "/dona", "/manu", "/marcas", "/road-to-500", "/tienda", "/aliados"]) {
+      await page.goto(path);
+      await page.waitForTimeout(400);
+      const r = await page.evaluate(() => {
+        const nav = document.querySelector('nav[aria-label="Principal"]')!;
+        let el: HTMLElement | null = nav as HTMLElement;
+        while (el && !(getComputedStyle(el).overflowY === "auto")) el = el.parentElement;
+        if (!el) return null;
+        const before = el.scrollTop;
+        el.scrollTop = el.scrollHeight;
+        return { scrollable: el.scrollHeight > el.clientHeight + 2, moved: el.scrollTop > before, hX: getComputedStyle(el).overflowX === "hidden" };
+      });
+      expect(r, path).not.toBeNull();
+      expect(r!.hX, `${path} sin scroll horizontal`).toBe(true);
+      // /aliados y /tienda caben en pantalla: ahí no hace falta desplazarse; en las demás sí.
+      if (path === "/aliados" || path === "/tienda") continue;
+      expect(r!.scrollable && r!.moved, `${path} se desplaza`).toBe(true);
+    }
+  });
+
   test("móvil: sin menú hamburguesa antiguo superpuesto sobre SiteNav en / y /tienda/camisetas", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     for (const path of ["/tienda/camisetas", "/"]) {
