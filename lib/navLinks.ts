@@ -11,7 +11,7 @@ export type NavLink = { href: string; label: string };
 export const NAV_LINKS: NavLink[] = [
   { href: "/", label: "Inicio" },
   { href: "/reto", label: "El Reto" },
-  { href: "/dona", label: "Dona un km" },
+  { href: "/dona", label: "Compra un km" },
   { href: "/manu", label: "Manu" },
   { href: "/marcas", label: "Marcas" },
   { href: "/aliados", label: "Aliados" },

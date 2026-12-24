@@ -185,7 +185,7 @@
 }
 
 /* =====================================================================
-   DONA UN KM
+   COMPRA UN KM
    ===================================================================== */
 .dTitle {
   position: absolute;
@@ -815,7 +815,7 @@ a.shopCta:focus-visible {
     aspect-ratio: 1;
   }
 
-  /* ---- Dona un km ---- */
+  /* ---- Compra un km ---- */
   .dTitle {
     padding: 0 var(--m);
     text-align: left;

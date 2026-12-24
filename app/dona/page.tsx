@@ -11,7 +11,7 @@ const DONA_COPY = [
 ];
 
 export const metadata: Metadata = {
-  title: "Compra ahora / Dona un KM | El Reto 500 Kilómetros",
+  title: "Compra ahora / Compra un KM | El Reto 500 Kilómetros",
   description: "Compra kilómetros de la ruta y ayuda a Manuel a llegar a Las Vegas.",
 };
 
@@ -53,7 +53,7 @@ export default function DonaPage() {
       <div className={v.content}>
         <h1 className={`${v.gothic} ${v.dTitle}`}>
           <span className={v.dT1}>Compra ahora</span>
-          <span className={v.dT2}>Dona un KM</span>
+          <span className={v.dT2}>Compra un KM</span>
         </h1>
 
         <p className={`${v.copy} ${v.dCopy}`}>
