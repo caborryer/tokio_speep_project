@@ -90,29 +90,33 @@ export default function RetoPage() {
           <Lines lines={RETO_COPY} />
         </p>
 
-        <div className={v.video}>
-          {playing && VIDEO_URL ? (
-            isFile ? (
-              <video src={VIDEO_URL} controls autoPlay playsInline />
+        <div className={v.videoWrap}>
+          <div className={v.video}>
+            {playing && VIDEO_URL ? (
+              isFile ? (
+                <video src={VIDEO_URL} controls autoPlay playsInline />
+              ) : (
+                <iframe
+                  src={`${toEmbed(VIDEO_URL)}${toEmbed(VIDEO_URL).includes("?") ? "&" : "?"}autoplay=1&rel=0`}
+                  title="Video de El Reto 500 Kilómetros"
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                />
+              )
             ) : (
-              <iframe
-                src={`${toEmbed(VIDEO_URL)}${toEmbed(VIDEO_URL).includes("?") ? "&" : "?"}autoplay=1&rel=0`}
-                title="Video de El Reto 500 Kilómetros"
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                allowFullScreen
-              />
-            )
-          ) : (
-            <button
-              type="button"
-              className={v.playBtn}
-              onClick={() => setPlaying(true)}
-              disabled={!VIDEO_URL}
-              aria-label="Reproducir video"
-            >
-              <Icon name="play" className={v.playIcon} />
-            </button>
-          )}
+              <button
+                type="button"
+                className={v.playBtn}
+                onClick={() => setPlaying(true)}
+                disabled={!VIDEO_URL}
+                aria-label="Reproducir video"
+              >
+                <Icon name="play" className={v.playIcon} />
+              </button>
+            )}
+          </div>
+          <Image src="/scene/photos/cinta.webp" alt="" width={700} height={700} unoptimized priority className={v.tape1} />
+          <Image src="/scene/photos/cinta.webp" alt="" width={700} height={700} unoptimized className={v.tape2} />
         </div>
         {VIDEO_LINK && (
           <a
@@ -124,8 +128,6 @@ export default function RetoPage() {
             Ver original en YouTube ↗
           </a>
         )}
-        <Image src="/scene/photos/cinta.webp" alt="" width={700} height={700} unoptimized priority className={v.tape1} />
-        <Image src="/scene/photos/cinta.webp" alt="" width={700} height={700} unoptimized className={v.tape2} />
       </div>
     </Scene>
   );

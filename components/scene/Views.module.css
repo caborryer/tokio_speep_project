@@ -96,6 +96,10 @@
   text-align: center; /* centrado bajo el título */
 }
 
+/* Agrupa video + cintas: en escritorio no genera caja (todo se posiciona sobre el escenario); en móvil las cintas se anclan al video. */
+.videoWrap {
+  display: contents;
+}
 .video {
   position: absolute;
   left: calc(var(--ux) * 980);
@@ -779,10 +783,16 @@ a.shopCta:focus-visible {
     height: calc(var(--u) * 260);
     margin: 2px auto 0;
   }
+  .videoWrap {
+    display: block;
+    position: relative;
+    width: calc(100% - 24px);
+    margin: 8px auto 4px;
+  }
   .video {
     --u: calc(100cqw / 1000 / var(--s, 1));
-    margin: 8px auto 4px;
-    width: calc(100% - 24px);
+    margin: 0;
+    width: 100%;
     left: auto;
     top: auto;
     height: auto;
