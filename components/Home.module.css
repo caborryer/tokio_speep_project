@@ -21,13 +21,12 @@
 
 .home {
   position: relative;
-  container-type: inline-size;
+  container-type: size; /* cqw / cqh = tamaño real de la pantalla */
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh; /* nunca más alto que la pantalla: sin scroll vertical */
   background: #050505;
   overflow: hidden;
-  display: flex;
-  align-items: flex-end; /* el escenario se ancla abajo: Manu siempre toca el borde inferior */
   font-family: 'Futura TSP', 'Futura', 'Jost', 'Century Gothic', sans-serif;
   color: #fff;
 }
@@ -68,12 +67,26 @@
 }
 
 /* ---------- Escenario 1920 x 1080 (todo escala con --u) ---------- */
-.stage {
-  --u: calc(100cqw / 1920);
+/* Envoltorio que (solo en móvil vertical) reduce el contenido hasta que cabe: ver FitStage.tsx */
+.fit {
+  --s: 1;
   position: relative;
   z-index: 1;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end; /* el escenario se ancla abajo: Manu siempre toca el borde inferior */
+}
+/* El escenario ocupa el 100% del viewport en desktop; --ux y --uy adaptan al ancho y alto reales */
+.stage {
+  --ux: calc(100cqw / 1920);
+  --uy: calc(100cqh / 1080);
+  --u: min(calc(100cqw / 1920), calc(100cqh / 950));
+  position: relative;
+  flex: none;
+  width: 100%;
+  height: 100%;
 }
 
 .abs {
@@ -106,45 +119,16 @@
   transform: rotate(0deg) scale(1.05) !important;
 }
 
-.nav {
-  position: absolute;
-  left: calc(var(--u) * 48);
-  top: calc(var(--u) * 72);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: calc(var(--u) * 19);
-  z-index: 5;
-}
-.nav .tag {
-  font-size: calc(var(--u) * 31);
-  padding: calc(var(--u) * 5) calc(var(--u) * 8);
-}
-.nav .tag:nth-child(1) { transform: rotate(0.4deg); }
-.nav .tag:nth-child(2) { transform: rotate(0.9deg); }
-.nav .tag:nth-child(3) { transform: rotate(1.8deg); margin-left: calc(var(--u) * 3); padding-right: calc(var(--u) * 22); }
-.nav .tag:nth-child(4) { transform: rotate(0.8deg); margin-left: calc(var(--u) * 4); }
-
-.donate {
-  position: absolute;
-  right: calc(var(--u) * 70);
-  top: calc(var(--u) * 52);
-  font-size: calc(var(--u) * 30);
-  padding: calc(var(--u) * 14) calc(var(--u) * 20);
-  transform: rotate(-1deg);
-  z-index: 5;
-}
-
 /* ---------- Personaje ---------- */
 .estrella {
-  left: calc(var(--u) * 256);
-  top: calc(var(--u) * 98);
+  left: calc(var(--ux) * 256);
+  bottom: calc(var(--uy) * 393);
   width: calc(var(--u) * 563);
   height: calc(var(--u) * 589);
 }
 .manu {
-  left: calc(var(--u) * 356);
-  top: calc(var(--u) * 162);
+  left: calc(var(--ux) * 356);
+  bottom: 0;
   width: calc(var(--u) * 392);
   height: calc(var(--u) * 918);
 }
@@ -152,8 +136,8 @@
 /* ---------- Título ---------- */
 .title {
   position: absolute;
-  left: calc(var(--u) * 770);
-  top: calc(var(--u) * 70);
+  left: calc(var(--ux) * 770);
+  top: calc(var(--uy) * 70);
   width: calc(var(--u) * 900);
   height: calc(var(--u) * 370);
   font-family: 'Amador TSP', 'UnifrakturCook', serif;
@@ -173,8 +157,8 @@
 .tKm { left: calc(var(--u) * 312); top: calc(var(--u) * 164); font-size: calc(var(--u) * 126); }
 .speed {
   position: absolute;
-  left: calc(var(--u) * 1275);
-  top: calc(var(--u) * 338);
+  left: calc(var(--ux) * 770 + var(--u) * 505);
+  top: calc(var(--uy) * 70 + var(--u) * 268);
   font-size: calc(var(--u) * 36);
   padding: calc(var(--u) * 26) calc(var(--u) * 16) calc(var(--u) * 20);
   transform: rotate(-5.8deg);
@@ -184,8 +168,8 @@
 
 .copy {
   position: absolute;
-  left: calc(var(--u) * 853);
-  top: calc(var(--u) * 464);
+  left: calc(var(--ux) * 853);
+  top: calc(var(--uy) * 70 + var(--u) * 405);
   width: calc(var(--u) * 850);
   margin: 0;
   font-weight: 500;
@@ -196,9 +180,11 @@
 
 /* ---------- Mapa ---------- */
 .map {
+  --u: min(calc(88.5cqw / 1700), calc(39.8cqh / 430));
   position: absolute;
-  left: calc(var(--u) * 110);
-  top: calc(var(--u) * 635);
+  left: 50%;
+  bottom: calc(var(--uy) * 15);
+  transform: translateX(-50%);
   width: calc(var(--u) * 1700);
   height: calc(var(--u) * 430);
 }
@@ -210,6 +196,7 @@
 .mSanta { left: calc(var(--u) * 10); top: calc(var(--u) * 135); width: calc(var(--u) * 268); height: calc(var(--u) * 118); }
 .mCity { left: calc(var(--u) * 635); top: calc(var(--u) * 258); width: calc(var(--u) * 238); height: calc(var(--u) * 73); }
 .mDeath { left: calc(var(--u) * 820); top: calc(var(--u) * 33); width: calc(var(--u) * 325); height: calc(var(--u) * 184); }
+.mBubble img { object-fit: contain; }
 .mBubble { left: calc(var(--u) * 1145); top: calc(var(--u) * 20); width: calc(var(--u) * 206); height: calc(var(--u) * 184); }
 .mVegas { left: calc(var(--u) * 1515); top: calc(var(--u) * 7); width: calc(var(--u) * 182); height: calc(var(--u) * 180); }
 
@@ -218,8 +205,9 @@
   top: calc(var(--u) * 20);
   width: calc(var(--u) * 206);
   height: calc(var(--u) * 150);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: #000;
   font-weight: 700;
   font-size: calc(var(--u) * 50);
@@ -240,11 +228,14 @@
   background: #e30613;
 }
 
+.mHead { left: calc(var(--u) * 75); top: calc(var(--u) * -63); width: calc(var(--u) * 146); height: calc(var(--u) * 175); }
+.mStart { left: calc(var(--u) * 78); top: calc(var(--u) * 275); width: calc(var(--u) * 148); height: calc(var(--u) * 45); }
+
 /* ---------- Datos ---------- */
 .stats {
   position: absolute;
-  left: calc(var(--u) * 1285);
-  top: calc(var(--u) * 930);
+  right: calc(var(--ux) * 35);
+  bottom: calc(var(--uy) * 20);
   width: calc(var(--u) * 600);
   height: calc(var(--u) * 130);
 }
@@ -271,56 +262,53 @@
 }
 
 /* ---------- Móvil / tablet: composición apilada ---------- */
-@container (max-width: 899px) {
+@container (max-width: 899px) and (max-aspect-ratio: 1/1) {
+  .fit {
+    display: block; /* móvil: el contenido tiene su altura natural y la vista se desplaza con el dedo */
+    width: 100%;
+    height: 100%;
+    transform: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
   .stage {
+    width: 100%;
+    min-height: 100%;
+    height: auto;
+    flex: 1 1 auto;
     aspect-ratio: auto;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     align-items: stretch;
-    padding: 18px 0 44px;
-    gap: 22px;
-  }
-
-  .nav {
-    position: static;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 0 16px;
-    padding-right: 150px; /* deja espacio al botón Dona ahora */
-  }
-  .nav .tag,
-  .nav .tag:nth-child(n) {
-    font-size: clamp(13px, 4vw, 17px);
-    padding: 4px 8px;
-    margin: 0;
-  }
-  .donate {
-    position: absolute;
-    right: 16px;
-    top: 18px;
-    font-size: clamp(13px, 4vw, 17px);
-    padding: 8px 12px;
+    padding: 14px 0 18px;
+    gap: 14px;
+    box-sizing: border-box;
   }
 
   .hero {
     display: block;
     position: relative;
+    flex: none;
     width: 100%;
-    aspect-ratio: 1 / 1;
-    margin-top: 6px;
+    aspect-ratio: 1 / 0.92;
+    margin-top: 2px;
   }
   .estrella {
     left: 8%;
     top: 0;
+    bottom: auto;
     width: 76%;
     height: auto;
     aspect-ratio: 563 / 589;
   }
   .manu {
     left: 29%;
-    top: 4%;
-    width: 40%;
+    top: 2%;
+    bottom: auto;
+    width: 38%;
     height: auto;
     aspect-ratio: 392 / 918;
   }
@@ -328,10 +316,11 @@
   .titleBox {
     display: block;
     position: relative;
-    --u: calc(100cqw / 960);
+    flex: none;
+    --u: calc(100cqw / 960 / var(--s, 1));
     width: calc(var(--u) * 900);
-    height: calc(var(--u) * 400);
-    margin: 0 auto;
+    height: calc(var(--u) * 430);
+    margin: calc(var(--u) * 28) auto 0;
   }
   .title {
     left: 0;
@@ -344,10 +333,12 @@
 
   .copy {
     position: static;
+    flex: none;
     width: auto;
-    padding: 0 20px;
-    font-size: clamp(15px, 4.2vw, 19px);
-    line-height: 1.4;
+    padding: 0 14px;
+    margin-top: 6px;
+    font-size: calc(clamp(15px, 4.2vw, 19px) / var(--s, 1));
+    line-height: 1.35;
   }
   .copy span {
     display: inline;
@@ -355,35 +346,57 @@
 
   .mapWrap {
     display: block;
+    flex: none;
     width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .mapWrap::-webkit-scrollbar {
-    display: none;
+    overflow: hidden;
+    padding-top: calc((100cqw / var(--s, 1) - 16px) / 1700 * 70);
   }
   .map {
     position: relative;
     left: 0;
     top: 0;
-    --u: calc(100cqw / 1000);
-    margin: 0 12px;
+    bottom: auto;
+    transform: none;
+    --u: calc((100cqw / var(--s, 1) - 16px) / 1700);
+    margin: 0 8px;
     flex: none;
   }
 
   .stats {
     position: relative;
+    flex: none;
     left: 0;
+    right: auto;
     top: 0;
-    --u: calc(100cqw / 680);
+    bottom: auto;
+    --u: calc(min(100cqw / var(--s, 1), 640px) / 660);
     margin: 0 auto;
   }
 }
 
-@container (min-width: 900px) {
+@container not ((max-width: 899px) and (max-aspect-ratio: 1/1)) {
   .copy span {
     display: block;
+  }
+}
+
+/* ---------- Movimiento de los iconos al pasar el mouse ---------- */
+@keyframes iconHop {
+  0%   { transform: translateY(0) rotate(0) scale(1); }
+  25%  { transform: translateY(-14%) rotate(-9deg) scale(1.1, 0.96); }
+  50%  { transform: translateY(0) rotate(7deg) scale(0.97, 1.04); }
+  75%  { transform: translateY(-5%) rotate(-3deg) scale(1.04); }
+  100% { transform: translateY(0) rotate(0) scale(1); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sBrujula:hover img,
+  .sEnc:hover img,
+  .sFicha:hover img,
+  .mHead:hover img,
+  .mStart:hover img,
+  .mBubble:hover img,
+  .mStar:hover img {
+    transform-origin: 50% 90%;
+    animation: iconHop 0.6s ease-in-out;
   }
 }

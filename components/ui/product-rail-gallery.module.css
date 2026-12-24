@@ -1,0 +1,732 @@
+/*
+ * Riel de ropa interactivo (product-rail-gallery.tsx).
+ * Reemplaza las utilidades Tailwind del componente original. Los colores se controlan
+ * con variables --rail-* que se pueden sobrescribir desde fuera del componente.
+ */
+.root {
+  --rail-fg: #fff;
+  --rail-muted: rgba(255, 255, 255, 0.72);
+  --rail-accent: var(--yellow, #ede864);
+  --rail-card: var(--rail-accent);
+  --rail-card-fg: #000;
+  --rail-ring: var(--rail-accent);
+  --rail-metal: #b4b6b5;
+  --rail-hanger: var(--rail-fg);
+  --rail-backdrop: rgba(0, 0, 0, 0.9);
+  --rail-display: 'Amador TSP', 'UnifrakturCook', serif;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  color: var(--rail-fg);
+  font-family: inherit;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Capas SVG que cubren la percha / tela */
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.matte {
+  color: color-mix(in oklab, var(--rail-hanger) 85%, transparent);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+}
+.boxAll {
+  position: absolute;
+  inset: 0;
+}
+.box8 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 8%;
+}
+
+.photo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  object-fit: contain;
+  object-position: top;
+}
+.photoFull {
+  top: 0;
+  height: 100%;
+}
+.photoInset {
+  top: 8%;
+  height: 92%;
+}
+
+/* ---------- Encabezado opcional ---------- */
+.wash {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 70% at 18% 0%, color-mix(in oklab, var(--rail-fg) 6%, transparent), transparent 62%),
+    linear-gradient(to bottom, transparent 55%, color-mix(in oklab, var(--rail-fg) 4%, transparent));
+}
+.header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 24px 0;
+  text-align: center;
+}
+.eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--rail-muted);
+}
+.heading {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  text-transform: none;
+}
+
+/* ---------- Escenario y barra ---------- */
+.stage {
+  position: relative;
+  margin-top: 20px;
+  width: 100%;
+  touch-action: pan-y;
+  user-select: none;
+}
+.rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.railShadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  border-radius: 999px;
+  background: color-mix(in oklab, #000 45%, transparent);
+  filter: blur(5px);
+}
+.railBar {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--rail-metal) 35%, white) 0%,
+    white 18%,
+    color-mix(in oklab, var(--rail-metal) 70%, white) 38%,
+    var(--rail-metal) 62%,
+    color-mix(in oklab, var(--rail-metal) 55%, black) 100%
+  );
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--rail-fg) 18%, transparent);
+}
+.railGrain {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+  background: repeating-linear-gradient(90deg, transparent 0 2px, color-mix(in oklab, white 40%, transparent) 2px 3px, transparent 3px 7px);
+}
+.bracket {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 28px;
+  transform: translateY(-50%);
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--rail-metal) 60%, white),
+    var(--rail-metal) 55%,
+    color-mix(in oklab, var(--rail-metal) 60%, black)
+  );
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+}
+.bracketL {
+  left: 6px;
+}
+.bracketR {
+  right: 6px;
+}
+.screw {
+  position: absolute;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.4);
+}
+.screwTop {
+  top: 4px;
+}
+.screwBottom {
+  bottom: 4px;
+}
+
+/* ---------- Cada pieza (percha) ---------- */
+.slot {
+  position: absolute;
+  left: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 12px;
+  outline: none;
+}
+.slot:focus-visible {
+  outline: 2px solid var(--rail-ring);
+  outline-offset: 4px;
+}
+.shadowWrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.shadow {
+  display: block;
+  position: absolute;
+  background: #000;
+  opacity: 0.42;
+}
+.turn {
+  border-radius: 8px;
+  transform-style: preserve-3d;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.drape {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  transform: skewX(var(--drape, 0deg));
+}
+.shade {
+  position: absolute;
+  background: #000;
+  pointer-events: none;
+}
+
+/* Etiqueta colgante */
+.tag {
+  position: absolute;
+  left: 50%;
+  transform-origin: top;
+  pointer-events: none;
+}
+.tagLine {
+  display: block;
+  width: 1px;
+  height: 14px;
+  transform: translateX(3px);
+  background: color-mix(in oklab, var(--rail-fg) 45%, transparent);
+}
+.tagCard {
+  position: relative;
+  display: block;
+  transform: translateX(calc(-50% + 3px));
+  white-space: nowrap;
+  padding: 8px 6px 4px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 3px;
+  background: var(--rail-card);
+  color: var(--rail-card-fg);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.025em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+.tagHole {
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 3px;
+  height: 3px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Puntos del carrusel (móvil) ---------- */
+.dots {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--rail-fg) 25%, transparent);
+  outline: none;
+  cursor: pointer;
+  transition: width 0.3s, background-color 0.3s;
+}
+.dot:hover {
+  background: color-mix(in oklab, var(--rail-fg) 45%, transparent);
+}
+.dot:focus-visible {
+  box-shadow: 0 0 0 2px var(--rail-ring);
+}
+.dotOn,
+.dotOn:hover {
+  width: 24px;
+  background: var(--rail-fg);
+}
+
+/* ---------- Pie: nombre, descripción y acción ---------- */
+.footer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px 32px;
+  text-align: center;
+}
+.captionBox {
+  min-height: 3.25rem;
+}
+.captionName {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  animation: railFade 0.3s ease both;
+}
+.captionDesc {
+  margin: 4px auto 0;
+  max-width: 42ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--rail-muted);
+}
+@keyframes railFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Detalle a pantalla completa ---------- */
+.dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(52px, calc(env(safe-area-inset-top) + 40px)) 20px max(24px, calc(env(safe-area-inset-bottom) + 16px));
+  color: #fff;
+  --rail-fg: #fff;
+  --rail-muted: rgba(255, 255, 255, 0.72);
+  --rail-accent: var(--yellow, #ede864);
+  --rail-ring: var(--yellow, #ede864);
+  --rail-metal: #b4b6b5;
+}
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--rail-backdrop, rgba(0, 0, 0, 0.92));
+  backdrop-filter: blur(24px);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.backdropOn {
+  opacity: 1;
+}
+.closeBtn {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  top: max(14px, env(safe-area-inset-top));
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--rail-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  outline: none;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s, color 0.3s;
+}
+.closeBtn:hover {
+  color: var(--rail-fg);
+}
+.closeBtn:focus-visible {
+  box-shadow: 0 0 0 2px var(--rail-ring);
+}
+.closeIcon {
+  width: 14px;
+  height: 14px;
+}
+.shownOn {
+  opacity: 1;
+}
+.detailGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  max-width: 64rem;
+  margin: auto;
+  align-items: center;
+  gap: 16px;
+  padding-top: 0;
+}
+.figure {
+  position: relative;
+  margin: 0 auto;
+  aspect-ratio: 200 / 310;
+  height: min(44dvh, 340px);
+  max-width: 100%;
+  max-height: 100%;
+  transform-origin: top;
+}
+.cord {
+  position: absolute;
+  left: 50%;
+  top: -40vh;
+  width: 3px;
+  height: 40vh;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--rail-metal) 50%, white),
+    var(--rail-metal),
+    color-mix(in oklab, var(--rail-metal) 50%, black)
+  );
+}
+.spinHost {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  perspective: 1400px;
+}
+.spinHostZoomable {
+  cursor: zoom-in;
+}
+.spinHost:active {
+  cursor: grabbing;
+}
+.spin {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+  transform: translateY(8px);
+  opacity: 0;
+  transition: opacity 0.5s 0.15s, transform 0.5s 0.15s;
+}
+.infoOn {
+  transform: none;
+  opacity: 1;
+}
+.count {
+  margin: 0;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--rail-muted);
+}
+.title {
+  margin: 0;
+  font-family: var(--rail-display);
+  font-size: clamp(26px, 3.4vw, 40px);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: none;
+}
+.desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--rail-muted);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  padding: 4px 12px;
+  border: 1px solid color-mix(in oklab, var(--rail-fg) 30%, transparent);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--rail-muted);
+}
+.toggle {
+  display: inline-flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 4px;
+  padding-bottom: 4px;
+}
+.toggleBtn {
+  position: relative;
+  padding: 4px 0 6px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--rail-muted);
+  outline: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.toggleBtn:hover,
+.toggleBtnOn {
+  color: var(--rail-fg);
+}
+.toggleBtn:focus-visible {
+  box-shadow: 0 0 0 2px var(--rail-ring);
+}
+.underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--rail-accent, var(--rail-fg));
+  transition: transform 0.3s;
+}
+.toggleBtnOn .underline {
+  transform: scaleX(1);
+}
+
+/* ---------- Visor de zoom directo ---------- */
+.zoomOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.96);
+  animation: railFade 0.2s ease both;
+}
+.zoomCanvas {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: zoom-out;
+}
+.zoomCanvasPanning {
+  cursor: grabbing;
+}
+.zoomImg {
+  display: block;
+  max-width: min(92vw, 720px);
+  max-height: 82dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: 50% 48%;
+  will-change: transform;
+  transition: transform 0.2s ease-out;
+}
+.zoomImgInstant {
+  transition: none;
+}
+.zoomBar {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid color-mix(in oklab, var(--rail-fg) 22%, transparent);
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(12px);
+  transform: translateX(-50%);
+}
+.zoomCtrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid color-mix(in oklab, var(--rail-fg) 25%, transparent);
+  border-radius: 999px;
+  background: none;
+  color: var(--rail-fg);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  outline: none;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+.zoomCtrl:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--rail-fg) 14%, transparent);
+}
+.zoomCtrl:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.zoomCtrl:focus-visible,
+.zoomClose:focus-visible {
+  box-shadow: 0 0 0 2px var(--rail-ring);
+}
+.zoomPct {
+  min-width: 44px;
+  text-align: center;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  color: var(--rail-muted);
+}
+.zoomClose {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rail-accent, #ede864);
+  color: #000;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.zoomClose:hover {
+  opacity: 0.9;
+}
+
+@media (min-width: 768px) {
+  .dialog {
+    padding: 24px;
+  }
+  .closeBtn {
+    right: 20px;
+    top: 20px;
+    background: none;
+  }
+  .detailGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    gap: 40px;
+    padding-top: 40px;
+  }
+  .figure {
+    height: min(62vh, 560px);
+  }
+  .info {
+    gap: 16px;
+    text-align: left;
+  }
+  .desc {
+    line-height: 1.6;
+  }
+  .chips,
+  .toggle {
+    justify-content: flex-start;
+  }
+  .toggle {
+    margin-top: 8px;
+    padding-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .captionName,
+  .zoomOverlay {
+    animation: none;
+  }
+  .backdrop,
+  .closeBtn,
+  .info,
+  .dot,
+  .toggleBtn,
+  .underline,
+  .zoomImg,
+  .zoomCtrl,
+  .zoomClose {
+    transition: none;
+  }
+}

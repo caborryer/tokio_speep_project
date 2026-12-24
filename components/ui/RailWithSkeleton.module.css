@@ -1,0 +1,45 @@
+.wrap { position: relative; width: 100%; }
+.skel {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, calc(var(--uy, 1px) * 560), 640px);
+  overflow: hidden;
+}
+.bar {
+  position: absolute; left: 0; right: 0; top: 14%;
+  height: 10px; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.28);
+}
+.row {
+  position: absolute; left: 4%; right: 4%; top: 17%; bottom: 14%;
+  display: flex; justify-content: space-around; align-items: flex-start; gap: 3%;
+}
+.shirt {
+  flex: 1 1 0; max-width: 22%; height: 100%;
+  position: relative;
+  clip-path: polygon(30% 0, 40% 5%, 60% 5%, 70% 0, 100% 16%, 90% 36%, 78% 31%, 78% 100%, 22% 100%, 22% 31%, 10% 36%, 0 16%);
+  background: linear-gradient(100deg, rgba(255,255,255,.10) 30%, rgba(255,255,255,.26) 50%, rgba(255,255,255,.10) 70%) rgba(255,255,255,.12);
+  background-size: 250% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.label {
+  position: absolute; left: 0; right: 0; bottom: 3%;
+  text-align: center; color: var(--yellow, #ede864);
+  font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  font-size: clamp(12px, calc(var(--u, 1px) * 20), 20px);
+}
+.in { animation: fadeIn .45s ease both; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 899px) {
+  .skel { height: 380px; }
+  .row { left: 2%; right: 2%; }
+  .shirt { max-width: 30%; }
+  .shirt:nth-child(n + 3) { display: none; }
+  .shirt { flex-basis: 40%; max-width: 40%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shirt { animation: none; }
+  .in { animation: none; }
+}
